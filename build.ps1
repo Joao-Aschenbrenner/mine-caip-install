@@ -18,6 +18,8 @@ $ErrorActionPreference = 'Stop'
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $source = Join-Path $scriptDir 'CaiporasInstaller.cs'
+$launcher = Join-Path $scriptDir 'CaiporasLauncher.cs'
+$manifest = Join-Path $scriptDir 'client-mods.json'
 $output = Join-Path $scriptDir 'CaiporasInstaller.exe'
 
 # O compilador do .NET Framework 4 vem com o Windows.
@@ -38,11 +40,17 @@ Write-Output "Compilando com $compiler"
     "/reference:$framework\mscorlib.dll" `
     "/reference:$framework\System.dll" `
     "/reference:$framework\System.Net.dll" `
-    $source
+    "/reference:$framework\System.Core.dll" `
+    "/reference:$framework\System.IO.Compression.dll" `
+    "/reference:$framework\System.IO.Compression.FileSystem.dll" `
+    "/resource:$manifest,CaiporasInstaller.client-mods.json" `
+    $source $launcher
 
 if ($LASTEXITCODE -ne 0) {
     throw "A compilacao falhou."
 }
 
 $info = Get-Item -LiteralPath $output
+$hash = Get-FileHash -LiteralPath $output -Algorithm SHA256
 Write-Output "[OK] $output ($($info.Length) bytes)"
+Write-Output "[OK] SHA-256 $($hash.Hash.ToLowerInvariant())"

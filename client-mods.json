@@ -1,90 +1,165 @@
 {
+  "schemaVersion": 2,
+  "revision": "2026-11-30-12f7781f140e",
+  "payloadRevision": "12f7781f140eda23f1b30b2dbd9e1b5c0966ed5b07d6883fe20090a38ea0082a",
+  "generatedAt": "2026-11-30T05:18:20Z",
   "minecraftVersion": "1.21.1",
   "fabricLoaderVersion": "0.16.10",
   "profileName": "fabric-loader-1.21.1",
   "mods": [
     {
       "id": "fabric-api",
-      "version": "0.116.12+1.21.1",
-      "file": "fabric-api-0.116.12+1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/Lwt6YYHL/fabric-api-0.116.12%2B1.21.1.jar",
-      "size": 2427037
+      "projectId": "P7dR8mSH",
+      "versionId": "5SwzqWUu",
+      "version": "0.116.18+1.21.1",
+      "file": "fabric-api-0.116.18+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/5SwzqWUu/fabric-api-0.116.18%2B1.21.1.jar",
+      "size": 2453884,
+      "sha256": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+      "installOn": "both",
+      "requiredForJoin": true
     },
     {
       "id": "sodium",
-      "version": "0.6.13+mc1.21.1",
+      "projectId": "AANobbMI",
+      "versionId": "u1OEbNKx",
+      "version": "mc1.21.1-0.6.13-fabric",
       "file": "sodium-fabric-0.6.13+mc1.21.1.jar",
       "url": "https://cdn.modrinth.com/data/AANobbMI/versions/u1OEbNKx/sodium-fabric-0.6.13%2Bmc1.21.1.jar",
-      "size": 1297761
+      "size": 1297761,
+      "sha256": "e04599514d88e41765f710eeba59e3814909833396bc11b977f48fc2e7e50353",
+      "installOn": "client",
+      "requiredForJoin": false
     },
     {
       "id": "iris",
-      "version": "1.8.8+mc1.21.1",
+      "projectId": "YL57xq9U",
+      "versionId": "zsoi0dso",
+      "version": "1.8.8+1.21.1-fabric",
       "file": "iris-fabric-1.8.8+mc1.21.1.jar",
       "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/zsoi0dso/iris-fabric-1.8.8%2Bmc1.21.1.jar",
-      "size": 2690177
+      "size": 2690177,
+      "sha256": "b5ad39a6cb113ca0a1765f06689f9f4b29ccd0c81247de90b06c42f5da1092f5",
+      "installOn": "client",
+      "requiredForJoin": false
     },
     {
       "id": "distanthorizons",
-      "version": "3.0.3-b",
-      "file": "DistantHorizons-3.0.3-b-1.21.1-fabric-neoforge.jar",
-      "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/oYXIfeus/DistantHorizons-3.0.3-b-1.21.1-fabric-neoforge.jar",
-      "size": 30113661
+      "projectId": "uCdwusMi",
+      "versionId": "9w34y8ai",
+      "version": "3.3.3-1.21.1",
+      "file": "DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/9w34y8ai/DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar",
+      "size": 28289212,
+      "sha256": "864e70def5b0d54d619b940b66bb2784e91d3f3fc253064fdc1b3fc5786cbfab",
+      "installOn": "both",
+      "requiredForJoin": false
     },
     {
       "id": "immediatelyfast",
-      "version": "1.6.10+1.21.1",
-      "file": "ImmediatelyFast-Fabric-1.6.10+1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/yHztKxR5/ImmediatelyFast-Fabric-1.6.10%2B1.21.1.jar",
-      "size": 342770
+      "projectId": "5ZwdcRci",
+      "versionId": "aLnBqxFW",
+      "version": "1.6.15+1.21.1-fabric",
+      "file": "ImmediatelyFast-Fabric-1.6.15+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/aLnBqxFW/ImmediatelyFast-Fabric-1.6.15%2B1.21.1.jar",
+      "size": 342235,
+      "sha256": "9c391f0864caf9083cac98e44b1ab6235e45fbf340efda5ba75e0a21929d05d5",
+      "installOn": "client",
+      "requiredForJoin": false
     },
     {
       "id": "entityculling",
-      "version": "1.10.2",
-      "file": "entityculling-fabric-1.10.2-mc1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/FX8eJJiJ/entityculling-fabric-1.10.2-mc1.21.1.jar",
-      "size": 1592870
+      "projectId": "NNAgCjsB",
+      "versionId": "sbniofKw",
+      "version": "1.12.2",
+      "file": "entityculling-fabric-1.12.2-mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/sbniofKw/entityculling-fabric-1.12.2-mc1.21.1.jar",
+      "size": 1533920,
+      "sha256": "6fb781713b49dfeabad53fdd40c83272bd3b97c42ee22572ed8b97fd0bb6c8d9",
+      "installOn": "client",
+      "requiredForJoin": false
     },
     {
       "id": "lithium",
-      "version": "0.15.3+mc1.21.1",
-      "file": "lithium-fabric-0.15.3+mc1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/XQJtuOTA/lithium-fabric-0.15.3%2Bmc1.21.1.jar",
-      "size": 797398
+      "projectId": "gvQqBUqZ",
+      "versionId": "N08Z8wog",
+      "version": "mc1.21.1-0.15.4-fabric",
+      "file": "lithium-fabric-0.15.4+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/N08Z8wog/lithium-fabric-0.15.4%2Bmc1.21.1.jar",
+      "size": 797454,
+      "sha256": "92329d98c57f5a22091a0adb509fdb1d60113a5602c708b799b13134bad13baa",
+      "installOn": "both",
+      "requiredForJoin": false
     },
     {
       "id": "ferritecore",
-      "version": "7.0.3",
+      "projectId": "uXXizFIs",
+      "versionId": "sOzRw3CG",
+      "version": "7.0.3-fabric",
       "file": "ferritecore-7.0.3-fabric.jar",
       "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/sOzRw3CG/ferritecore-7.0.3-fabric.jar",
-      "size": 123450
+      "size": 123450,
+      "sha256": "98c3ab1d5aab8f14b5d082d3f1a467727fd335f02d124555c94339761c4c18f2",
+      "installOn": "both",
+      "requiredForJoin": false
     },
     {
       "id": "krypton",
+      "projectId": "fQEb0iXm",
+      "versionId": "Acz3ttTp",
       "version": "0.2.8",
       "file": "krypton-0.2.8.jar",
       "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/Acz3ttTp/krypton-0.2.8.jar",
-      "size": 161045
+      "size": 161045,
+      "sha256": "94f195819b24e5da64effdc9da15cdd84836cc75e8ff0fd098bab6bc2f49e3fe",
+      "installOn": "both",
+      "requiredForJoin": false
     },
     {
       "id": "noisium",
+      "projectId": "KuNKN7d2",
+      "versionId": "4sGQgiu2",
       "version": "2.3.0+mc1.21-1.21.1",
       "file": "noisium-fabric-2.3.0+mc1.21-1.21.1.jar",
       "url": "https://cdn.modrinth.com/data/KuNKN7d2/versions/4sGQgiu2/noisium-fabric-2.3.0%2Bmc1.21-1.21.1.jar",
-      "size": 216183
+      "size": 216183,
+      "sha256": "c32c163861e936b7786995ebe1209eb7a4c6e7bb493e7cc75747ddac3340cf85",
+      "installOn": "both",
+      "requiredForJoin": false
     },
     {
       "id": "scalablelux",
-      "version": "0.1.0.1+fabric",
+      "projectId": "Ps1zyz6x",
+      "versionId": "Yx1tgJMI",
+      "version": "0.1.0.1+fabric.d0d58ab",
       "file": "ScalableLux-0.1.0.1+fabric.d0d58ab-all.jar",
       "url": "https://cdn.modrinth.com/data/Ps1zyz6x/versions/Yx1tgJMI/ScalableLux-0.1.0.1%2Bfabric.d0d58ab-all.jar",
-      "size": 177266
+      "size": 177266,
+      "sha256": "f32ed8d825c7af90b14ab9f7bbe1293818bcf411fea104ae20d18ecde30f8387",
+      "installOn": "both",
+      "requiredForJoin": false
+    },
+    {
+      "id": "logical_zoom",
+      "projectId": "8bOImuGU",
+      "versionId": "8T4BLoiy",
+      "version": "0.0.26",
+      "file": "logical_zoom-0.0.26.jar",
+      "url": "https://cdn.modrinth.com/data/8bOImuGU/versions/8T4BLoiy/logical_zoom-0.0.26.jar",
+      "size": 118999,
+      "sha256": "0ac07842dbfc188eb80b4a6c9c719fc3a565379c07a5cebd255fc71ae3ad100b",
+      "installOn": "client",
+      "requiredForJoin": false
     }
   ],
   "shaders": {
     "id": "complementary-unbound",
+    "projectId": "R6NEzAwj",
+    "versionId": "VMHXIk50",
     "version": "r5.8.1",
     "file": "ComplementaryUnbound_r5.8.1.zip",
-    "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/VMHXIk50/ComplementaryUnbound_r5.8.1.zip"
+    "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/VMHXIk50/ComplementaryUnbound_r5.8.1.zip",
+    "size": 546928,
+    "sha256": "bb89b1fc54687d4147a837fb2e3c3f7261a13bee51819761e9b6a91cb7915965"
   }
 }

@@ -1,154 +1,71 @@
 # Caiporas Client Installer
 
-**Versão do jogo:** Minecraft 1.21.1 (Fabric)
-**Servidor:** `made-harry.gl.joinmc.link`
+**Minecraft:** 1.21.1 · **Fabric Loader:** 0.16.10
 
-Um instalador que deixa o Minecraft pronto para entrar no servidor: confere o
-Fabric Loader, baixa os mods e baixa os shaders (opcional).
+O Caiporas Installer é o gerenciador de instalação e atualização do modpack. Ele prepara o Fabric, sincroniza os mods e abre o Minecraft Launcher oficial.
 
----
+## Instalação única
 
-## Instalação
+1. Baixe o instalador oficial:
+   [CaiporasInstaller.exe](https://github.com/Joao-Aschenbrenner/mine-caip-install/releases/latest/download/CaiporasInstaller.exe)
+2. Execute o arquivo. Se o Windows exibir um aviso, confira a origem e escolha **Mais informações → Executar assim mesmo**.
+3. Se o endereço não vier preenchido pelo convite, informe o endereço atual do servidor na primeira execução.
+4. Se o Fabric ainda não estiver instalado, o gerenciador oferece o instalador oficial. Escolha Minecraft **1.21.1**, Loader **0.16.10** e **Install Client**.
 
-### Opção 1 — PowerShell (recomendado)
+Código-fonte público: <https://github.com/Joao-Aschenbrenner/mine-caip-install>
 
-Abra o **PowerShell** e cole a linha abaixo. Ela baixa o instalador, executa e
-passa o endereço do servidor:
+## Uso depois da instalação
 
-```powershell
-iwr -Uri "https://github.com/Joao-Aschenbrenner/mine-caip-install/raw/main/CaiporasInstaller.exe" -OutFile "$env:TEMP\CaiporasInstaller.exe"; Start-Process "$env:TEMP\CaiporasInstaller.exe" -ArgumentList "made-harry.gl.joinmc.link"
-```
+Abra o `CaiporasInstaller.exe` sempre que for jogar. Toda execução consulta o manifesto público e verifica os arquivos por **tamanho, SHA-256 e ID Fabric**.
 
-> Se o PowerShell reclamar da execução de scripts, use a **Opção 2**.
+O menu oferece:
 
-### Opção 2 — Download manual
+- **Jogar** — sincroniza o pacote e abre o Minecraft Launcher oficial. Se o Launcher não iniciar o jogo sozinho, selecione o perfil `fabric-loader-1.21.1` e clique em **Jogar** nele.
+- **Verificar/atualizar** — repete a consulta e a sincronização sem abrir o Launcher.
+- **Shaders (opcional)** — instala ou valida o shader publicado como opcional.
+- **Sair**.
 
-Baixe o [`CaiporasInstaller.exe`](https://github.com/Joao-Aschenbrenner/mine-caip-install/raw/main/CaiporasInstaller.exe)
-(clique com o botão direito → *Salvar como*), copie para a pasta
-`Downloads` e dê dois cliques.
+Quando já estiver tudo atualizado, nenhum mod é baixado novamente. Quando houver mudança, somente os artefatos necessários são substituídos. **Não é preciso baixar outro instalador a cada atualização de mods ou de texto.**
 
-O Windows pode avisar que o arquivo veio da internet. Clique em
-**Mais informações → Executar assim mesmo**: o instalador é um programa
-pequeno e aberto, com o código fonte neste repositório.
+## Segurança dos arquivos e mods pessoais
 
----
+- Downloads usam arquivos `.part` e só entram na pasta após validação.
+- Versões antigas e duplicados de mods administrados vão para `%APPDATA%\.minecraft\caiporas-backup`.
+- Mods pessoais/desconhecidos não são apagados.
+- Arquivos `.disabled` são preservados e continuam desativados.
+- O recibo local e o último manifesto válido ficam em `%APPDATA%\.minecraft\caiporas`.
+- Se a internet ou o manifesto estiver indisponível, o gerenciador avisa e permite jogar com o último pacote local completo. Se o pacote estiver incompleto ou corrompido, a ação **Jogar** fica bloqueada até a correção.
 
-## O que acontece durante a instalação
+O manifesto público é [`client-mods.json`](client-mods.json). Ele contém revisão, versões compatíveis, URLs oficiais, tamanhos e hashes; o executável contém apenas uma cópia de contingência para a primeira instalação.
 
-```
-[1/4] Lendo a lista de mods...
-[2/4] Verificando o Fabric Loader...
-[3/4] Baixando os mods...
-[4/4] Shaders (opcional)...
-```
+## Entrar no servidor
 
-**Sobre o Fabric Loader:** se o Minecraft 1.21.1 com Fabric ainda não estiver
-instalado, o instalador oferece para baixar o instalador oficial do Fabric.
-Na janela dele:
-
-- selecione a versão do jogo **1.21.1**
-- clique em **Install Client**
-- feche a janela e volte ao instalador, que continua sozinho
-
-**Sobre os mods:** cada mod que já está na pasta é pulado. O que falta é
-baixado. Se o servidor de arquivos estiver instável, o instalador tenta de
-novo sozinho e, no fim, avisa exatamente o que não conseguiu baixar.
-
-**Sobre os shaders:** o instalador pergunta se você quer o *Complementary
-Unbound*. É opcional, mas deixa o jogo bem mais bonito.
-
----
-
-## Depois de instalar
-
-1. Abra o **Minecraft Launcher**
-2. Escolha o perfil **`fabric-loader-1.21.1`**
-3. Clique em **Play**
-4. No jogo: **Multiplayer → Add Server**
-   - endereço: `made-harry.gl.joinmc.link`
-5. Entre e divirta-se
-
-### Ativando os shaders
-
-**Opções → Video Settings → Shaders → ComplementaryUnbound**
-
-### Ajustes recomendados
-
-Em **Opções → Video Settings**:
-
-| Ajuste | Valor |
-| --- | --- |
-| Render Distance | 12 |
-| Graphics | Fast (ou Fancy, se a máquina aguentar) |
-| Shaders | ComplementaryUnbound |
-
----
-
-## Os mods que são instalados
-
-| Mod | Versão | Para quê |
-| --- | --- | --- |
-| Fabric API | 0.116.12+1.21.1 | base obrigatória de quase todo mod de Fabric |
-| Sodium | 0.6.13+mc1.21.1 | renderização muito mais rápida |
-| Iris | 1.8.8+mc1.21.1 | shaders (precisa do Sodium) |
-| Distant Horizons | 3.0.3-b | render distance muito grande |
-| ImmediatelyFast | 1.6.10+1.21.1 | animações mais leves |
-| Entity Culling | 1.10.2 | esconde mobs atrás de blocos |
-| Lithium | 0.15.3+mc1.21.1 | deixa o servidor mais rápido |
-| FerriteCore | 7.0.3 | economiza memória |
-| Krypton | 0.2.8 | melhora a latência |
-| Noisium | 2.3.0+mc1.21.1 | menos poluição no log do jogo |
-| ScalableLux | 0.1.0.1+fabric | luzes mais bonitas |
-
-A lista vem de um manifesto único, o
-[`client-mods.json`](client-mods.json), que é o mesmo que o painel do
-servidor usa. As versões são as mesmas do servidor: se a versão do seu mod
-diferir da do servidor, o Fabric recusa a conexão.
-
----
+1. Abra o gerenciador e escolha **Jogar**.
+2. No Launcher oficial, entre no perfil `fabric-loader-1.21.1` se necessário.
+3. Em **Multiplayer**, adicione o servidor com o endereço informado no convite atual.
+4. Entre e divirta-se.
 
 ## Problemas comuns
 
-**"Incompatible mod set" ou "Mod X is missing"**
-A versão de algum mod do seu cliente é diferente da do servidor. Rode o
-instalador de novo: ele atualiza os mods que estão errados.
+### Download ou hash inválido
 
-**"Failed to verify username" / "Bad login"**
-O servidor exige conta Microsoft. Entre com a sua conta normal do Minecraft
-(versão oficial, não o cracked).
+O gerenciador não substitui uma versão válida por um arquivo incompleto. Use **Verificar/atualizar** novamente quando a conexão estiver estável.
 
-**"Fabric Loader não encontrado"**
-O instalador oferece para instalar. Se a janela do Fabric Installer não
-abrir, baixe em
-[fabricmc.net/use/installer](https://fabricmc.net/use/installer) e marque
-**1.21.1**.
+### Pacote incompleto
 
-**O download de um mod falhou**
-O servidor de arquivos do Modrinth estava instável. Rode o instalador de
-novo — ele repete o download sozinho. Se persistir, o mod pode ser baixado
-na mão em [modrinth.com](https://modrinth.com) e colocado na pasta
-`%APPDATA%\.minecraft\mods`.
+Revise os mods listados como falha. A ação Jogar só é liberada quando todos os arquivos administrados passam na validação ou estão conscientemente desativados.
 
-**Aparece uma tela azul com "Fabric Loader"**
-Falta o Java. Instale o
-[Java 21 da Adoptium](https://adoptium.net/temurin/releases/?version=21) e
-reinicie o launcher.
+### Fabric não encontrado
 
----
+Instale pelo instalador oficial do Fabric ou repita a opção oferecida pelo gerenciador. Não use OptiFine/OptiFabric com este pacote.
 
-## Para quem mexer no código
+## Compilar e testar
 
-O instalador é um programa de console em C# (`CaiporasInstaller.cs`). Ele lê
-o manifesto `client-mods.json` do repositório, com uma cópia embutida para o
-caso de o repositório estar fora do ar.
-
-Para recompilar:
+O instalador usa somente o .NET Framework incluído no Windows, sem dependência de runtime moderno.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File build.ps1
+powershell -ExecutionPolicy Bypass -File tests\run-tests.ps1
 ```
 
-O `build.ps1` usa o compilador que vem com o Windows
-(`C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe`), então o
-executável resultante é pequeno e roda em qualquer Windows, sem pedir
-instalação de runtime.
+Os testes criam diretórios temporários próprios e não abrem o Launcher nem alteram a instalação real do Minecraft.
