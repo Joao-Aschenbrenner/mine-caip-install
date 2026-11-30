@@ -102,10 +102,9 @@ public partial class CaiporasInstaller
             Console.WriteLine("[3] Shaders (opcional)");
             Console.WriteLine("[0] Sair");
             Console.Write("Escolha: ");
-            ConsoleKey key = Console.ReadKey(true).Key;
-            Console.WriteLine();
+            string choice = (Console.ReadLine() ?? "").Trim();
 
-            if (key == ConsoleKey.D1 || key == ConsoleKey.NumPad1)
+            if (choice == "1")
             {
                 if (!result.Success || !IsPackComplete(LoadManifestWithCache(dataDir), modsDir))
                 {
@@ -115,17 +114,17 @@ public partial class CaiporasInstaller
                 OpenMinecraftLauncher();
                 return;
             }
-            if (key == ConsoleKey.D2 || key == ConsoleKey.NumPad2)
+            if (choice == "2")
             {
                 result = Synchronize(mcDir, dataDir, modsDir);
                 continue;
             }
-            if (key == ConsoleKey.D3 || key == ConsoleKey.NumPad3)
+            if (choice == "3")
             {
                 OfferOptionalShader(mcDir, dataDir);
                 continue;
             }
-            if (key == ConsoleKey.D0 || key == ConsoleKey.NumPad0 || key == ConsoleKey.Escape) return;
+            if (choice == "0" || choice.Equals("sair", StringComparison.OrdinalIgnoreCase)) return;
         }
     }
 

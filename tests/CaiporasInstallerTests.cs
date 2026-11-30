@@ -11,7 +11,7 @@ public class CaiporasInstallerTests
 
     public static void Main(string[] args)
     {
-        if (args.Length != 1) throw new ArgumentException("Informe o caminho de client-mods.json.");
+        if (args.Length < 1) throw new ArgumentException("Informe o caminho de client-mods.json.");
 
         Run("versao atual, duplicados, desconhecido e disabled", TestCurrentAndDuplicates);
         Run("substituicao de JAR corrompido", TestCorruptExpectedIsReplaced);
@@ -24,6 +24,7 @@ public class CaiporasInstallerTests
         Run("mods removidos do manifest vao para backup", TestStaleManagedRemoval);
         Run("recibo transacional lista arquivos administrados", TestInstalledState);
         Run("lock impede sincronizacoes simultaneas", TestSynchronizationLock);
+        if (args.Length > 1) Run("artefatos do stage correspondem ao manifesto", () => TestStageArtifacts(args[0], args[1]));
 
         Console.WriteLine();
         Console.WriteLine("RESULTADO: " + passed + " passaram, " + failed + " falharam.");
@@ -201,6 +202,20 @@ public class CaiporasInstallerTests
         }
         Assert(disk.Shaders.Sha256 == embedded.Shaders.Sha256 && disk.Shaders.Size == embedded.Shaders.Size,
             "O shader embutido difere.");
+    }
+
+    static void TestStageArtifacts(string manifestPath, string stageDirectory)
+    {
+        CaiporasInstaller.Manifest manifest = CaiporasInstaller.ParseManifest(File.ReadAllText(manifestPath));
+        Assert(CaiporasInstaller.ValidateManifest(manifest), "O manifesto publicado e invalido.");
+        foreach (CaiporasInstaller.Mod mod in manifest.Mods)
+        {
+            string path = Path.Combine(stageDirectory, mod.File);
+            Assert(File.Exists(path), "Artefato ausente: " + mod.File);
+            Assert(new FileInfo(path).Length == mod.Size, "Tamanho divergente: " + mod.File);
+            Assert(CaiporasInstaller.ComputeSha256(path) == mod.Sha256, "SHA divergente: " + mod.File);
+            Assert(CaiporasInstaller.IsValidArtifact(mod, path, true), "Artefato rejeitado: " + mod.File);
+        }
     }
 
     static void TestCacheAndSchema(string manifestPath)

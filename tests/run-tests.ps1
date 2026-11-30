@@ -5,7 +5,9 @@
 #>
 
 [CmdletBinding()]
-param()
+param(
+    [string]$StageDirectory
+)
 
 $ErrorActionPreference = 'Stop'
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -43,7 +45,9 @@ try {
         throw 'A compilacao dos testes falhou.'
     }
 
-    & $output $manifest
+    $testArguments = @($manifest)
+    if ($StageDirectory) { $testArguments += $StageDirectory }
+    & $output @testArguments
     if ($LASTEXITCODE -ne 0) {
         throw "Os testes falharam com codigo $LASTEXITCODE."
     }
